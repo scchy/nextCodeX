@@ -1,0 +1,173 @@
+{
+  "name": "nextCodeX",
+  "displayName": "nextCodeX",
+  "description": "AI 驱动的 Python 代码生成助手，支持国产大模型",
+  "version": "0.1.0",
+  "publisher": "nextCodeX",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "code-completion",
+    "python",
+    "llm",
+    "国产大模型"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onView:nextCodeX-sidebar"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "nextCodeX",
+      "properties": {
+        "nextCodeX.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用 nextCodeX 代码补全"
+        },
+        "nextCodeX.provider": {
+          "type": "string",
+          "default": "OpenAI Compatible",
+          "enum": [
+            "OpenAI Compatible"
+          ],
+          "description": "API Provider"
+        },
+        "nextCodeX.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.kimi.com/coding/v1",
+          "description": "API Endpoint URL"
+        },
+        "nextCodeX.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key"
+        },
+        "nextCodeX.model": {
+          "type": "string",
+          "default": "kimi-for-coding",
+          "description": "模型名称（可自定义填写）"
+        },
+        "nextCodeX.maxTokens": {
+          "type": "number",
+          "default": 256,
+          "description": "生成代码的最大 token 数"
+        },
+        "nextCodeX.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "生成温度 (0-2)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "nextCodeX.toggle",
+        "title": "切换 nextCodeX",
+        "icon": "$(spark)"
+      },
+      {
+        "command": "nextCodeX.openSettings",
+        "title": "打开设置",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "nextCodeX.generateCode",
+        "title": "生成代码",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "nextCodeX.acceptSuggestion",
+        "title": "接受建议",
+        "keybinding": {
+          "command": "nextCodeX.acceptSuggestion",
+          "key": "tab",
+          "when": "editorTextFocus && nextCodeX.suggestionVisible"
+        }
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "nextCodeX-sidebar",
+          "name": "nextCodeX",
+          "when": "true",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nextCodeX-sidebar-view",
+          "title": "nextCodeX",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "nextCodeX-sidebar-view": [
+        {
+          "type": "webview",
+          "id": "nextCodeX-sidebar",
+          "name": "nextCodeX",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "nextCodeX.acceptSuggestion",
+        "key": "tab",
+        "when": "editorTextFocus && nextCodeX.suggestionVisible",
+        "mac": "tab"
+      },
+      {
+        "command": "nextCodeX.dismissSuggestion",
+        "key": "escape",
+        "when": "editorTextFocus && nextCodeX.suggestionVisible"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "nextCodeX.acceptSuggestion",
+          "when": "false"
+        },
+        {
+          "command": "nextCodeX.dismissSuggestion",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}

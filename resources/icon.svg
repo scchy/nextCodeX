@@ -1,0 +1,11 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 外框：代码括号 <> 更小更平缓、直线更短、水平距离更大 -->
+  <path d="M6 9L4 12L6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M18 9L20 12L18 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- 中心：X 形状 -->
+  <!-- 左上到右下：灰色 -->
+  <path d="M10 8L14 16" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- 右上到左下：浅灰色，分成2段 -->
+  <path d="M14 8L11.75 11.75" stroke="#c0c0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M12.25 12.25L10 16" stroke="#c0c0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

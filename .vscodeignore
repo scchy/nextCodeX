@@ -1,0 +1,40 @@
+# 开发文件
+.vscode/
+.vscode-test/
+
+# TypeScript 源代码（已编译到 out/）
+src/**/*.ts
+
+# 脚本文件
+scripts/
+
+# 依赖目录（打包时会自动处理）
+node_modules/
+
+# 开发配置文件
+.gitignore
+.eslintrc.json
+tsconfig.json
+
+# 文档（只保留 README）
+proj.md
+
+# 日志
+*.log
+npm-debug.log*
+
+# 版本控制
+.git/
+
+# macOS
+.DS_Store
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 测试文件
+out/test.py
+*.test.js
+*.spec.js

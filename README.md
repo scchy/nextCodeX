@@ -3,7 +3,9 @@
 </p>
 
 <h1 align="center">nextCodeX ⚡</h1>
-
+<p align="center">
+  <strong>🇨🇳 中文</strong> | <a href="README_EN.md">🇺🇸 English</a>
+</p>
 <p align="center">
   <a href="https://github.com/scchy/nextcodex">
     <img src="https://img.shields.io/github/stars/scchy/nextcodex?style=for-the-badge&color=yellow" alt="GitHub Stars">
